@@ -10,10 +10,13 @@ import { FavoritesProvider } from './context/FavoritesContext'
 import { BookingsProvider } from './context/BookingsContext'
 
 const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY || 'pk_test_aW5mb3JtZWQtdGVycmFwaW4tODMuY2xlcmsuYWNjb3VudHMuZGV2JA'
+const basename = typeof window !== 'undefined' && window.location.hostname.endsWith('github.io')
+  ? '/ONIX-Movie-Ticket-Booking'
+  : '/'
 
 createRoot(document.getElementById('root')).render(
   <ClerkProvider publishableKey={PUBLISHABLE_KEY}>
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <ThemeProvider>
         <AppProvider>
           <FavoritesProvider>

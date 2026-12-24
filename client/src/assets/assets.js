@@ -8,6 +8,7 @@ import spiderManBg from './spiderManBg.png'
 import originalSpiderMan from './originalSpiderMan.png'
 import backgroundImage from './backgroundImage.png'
 import avengersBg from './avengersBg.jpg'
+import oinxLogo from './oinxLogo.png'
 
 export const assets = {
     logo,
@@ -19,7 +20,8 @@ export const assets = {
     spiderManBg,
     originalSpiderMan,
     backgroundImage,
-    avengersBg
+    avengersBg,
+    oinxLogo
 }
 
 export const dummyTrailers = [

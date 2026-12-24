@@ -8,7 +8,7 @@ const Footer = () => {
         <footer className="mt-20 px-6 md:px-16 lg:px-36 w-full bg-gray-50 dark:bg-[#0a0a0a] border-t border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-300 pt-14 transition-colors duration-300">
             <div className="flex flex-col md:flex-row justify-between w-full gap-10 border-b border-gray-200 dark:border-gray-800 pb-10">
                 <div className="md:max-w-96">
-                    <BrandLogo />
+                    <BrandLogo size="lg" />
                     <p className="mt-5 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
                         Discover, book, and enjoy your favorite movies with ONIX. Experience hassle-free movie ticket bookings with real-time seat selections and instant e-tickets.
                     </p>
