@@ -30,15 +30,23 @@ export const BookingsProvider = ({ children }) => {
             ...newBookingData,
             createdAt: new Date().toISOString(),
             status: 'CONFIRMED',
-            isPaid: true,
+            isPaid: newBookingData.isPaid !== undefined ? newBookingData.isPaid : true,
             emailSentAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         }
 
         setBookings((prev) => [booking, ...prev])
-        
-        // Dispatch real email ticket to recipient inbox
-        sendRealEmailTicket(booking)
+
+        if (booking.userEmail) {
+            sendRealEmailTicket(booking)
+        }
         return booking
+    }
+
+    const markBookingPaid = (bookingId) => {
+        setBookings((prev) =>
+            prev.map((b) => (b.id === bookingId ? { ...b, isPaid: true, status: 'CONFIRMED' } : b))
+        )
+        toast.success('Payment completed! Ticket confirmed.')
     }
 
     const resendEmailTicket = (bookingId) => {
@@ -54,7 +62,9 @@ export const BookingsProvider = ({ children }) => {
     }
 
     return (
-        <BookingsContext.Provider value={{ bookings, addBooking, resendEmailTicket, cancelBooking }}>
+        <BookingsContext.Provider
+            value={{ bookings, addBooking, markBookingPaid, resendEmailTicket, cancelBooking }}
+        >
             {children}
         </BookingsContext.Provider>
     )

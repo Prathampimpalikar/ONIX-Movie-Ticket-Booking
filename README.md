@@ -1,132 +1,96 @@
-# 🎬 OINX — Movie Ticket Booking
+# 🎬 OINX — Full-Stack Movie Ticket Booking
 
 <div align="center">
 
-<img src="./client/public/images/oinx-logo.png" alt="ONIX Logo" width="220" height="220" style="border-radius: 50%; object-fit: cover;">
+<img src="./client/public/images/oinx-logo.png" alt="ONIX Logo" width="200" height="200" style="border-radius: 50%; object-fit: cover;">
 
 <h2>OINX — Movie Ticket Booking</h2>
 
-<p>A modern full-stack movie discovery and ticket booking platform.</p>
+<p>A full-stack movie discovery, seat selection, booking, and admin management platform with a clean light theme.</p>
 
 <p>
-  <strong>🎥 Discover Movies • 💺 Book Seats • ❤️ Save Favorites</strong>
+  <strong>🎥 Discover Movies • 💺 Book Seats • ❤️ Save Favorites • 🛠️ Admin Dashboard</strong>
 </p>
 
 </div>
 
 ---
 
-## 📌 About OINX
-
-**OINX** is a modern movie ticket booking platform designed to make discovering movies and booking cinema seats simple and convenient.
-
-Users can explore movies, view movie details, select seats, and manage their bookings through a clean and responsive interface.
-
----
-
 ## ✨ Features
 
-* 🎬 **Movie Discovery** — Browse upcoming and trending movies.
-* 🦸 **Hero Banner** — Cinematic movie presentation featuring upcoming releases.
+* ☀️ **Light / White Theme UI** — Clean white surfaces, crisp typography, and `#E20137` cinema red accents across all user and admin pages.
+* 🎬 **Movie Discovery & Live Search** — Browse trending/upcoming movies, filter by genre, watch trailers, and search movies from the navbar.
 * 🔐 **Authentication** — Secure login and session management using Clerk.
-* 💺 **Seat Booking** — Interactive cinema seat selection.
-* 🎞️ **Movie Details** — View trailers, cast, and movie information.
-* 🎟️ **My Bookings** — View and manage booked tickets.
-* ❤️ **Favorites** — Save movies for later.
-* 📱 **Responsive UI** — Works across desktop and mobile screens.
+* 💺 **Interactive Seat Booking** — Real-time seat layout with VIP Recliner, Executive, and Standard tiers, showtime & theatre selection, and email ticket confirmations.
+* 🎟️ **My Bookings & E-Tickets** — View digital QR ticket passes, resend email tickets, complete payments, or cancel bookings.
+* ❤️ **Favorites** — Save and manage favorite movies.
+* 🛠️ **Admin Dashboard (`/admin`)** — Manage shows (`Dashboard`, `Add Shows`, `List Shows`, `List Bookings`) with live analytics and local/API persistence.
+* ⚡ **Full-Stack Backend (`server/`)** — Express API, MongoDB/Mongoose models, Clerk admin protection, TMDB movie fetching, Stripe checkout & webhooks, and Inngest background jobs (10-minute unpaid seat release, confirmation emails, show reminders).
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Technology         | Purpose                  |
-| ------------------ | ------------------------ |
-| ⚛️ React 19        | Frontend                 |
-| ⚡ Vite             | Development & Build Tool |
-| 🎨 Tailwind CSS v4 | UI Styling               |
-| 🧭 React Router v7 | Navigation               |
-| 🔐 Clerk           | Authentication           |
-| 🖼️ Lucide React   | Icons                    |
-| 🔔 React Hot Toast | Notifications            |
+| Technology | Purpose |
+| --- | --- |
+| ⚛️ React 19 + Vite | Frontend |
+| 🎨 Tailwind CSS v4 | Light Theme UI Styling |
+| 🧭 React Router v6 | Client & Admin Routing |
+| 🔐 Clerk | Authentication & Admin Roles |
+| 🟢 Node.js + Express | Backend REST API |
+| 🍃 MongoDB + Mongoose | Database |
+| 💳 Stripe | Checkout & Webhooks |
+| ⚡ Inngest | Background Jobs & Reminders |
 
 ---
 
 ## 📂 Project Structure
 
 ```text
-ONIX-Movie-Ticket-Booking/
-│
-├── client/
-│   ├── public/
-│   │   └── images/
-│   │       └── oinx-logo.png
-│   │
+OINX/
+├── client/                  # React + Vite frontend
 │   ├── src/
-│   ├── package.json
-│   └── ...
-│
-├── README.md
-└── ...
+│   │   ├── component/       # Navbar, HeroSection, MovieCard, Footer, admin/*
+│   │   ├── context/         # AppContext, BookingsContext, FavoritesContext
+│   │   ├── lib/             # emailService, dateFormat, isoTimeFormat, kConverter, timeformat
+│   │   └── pages/           # Home, Movie, MovieDetail, SeatLayout, MyBooking, admin/*
+│   └── package.json
+├── server/                  # Express + MongoDB + Stripe + Inngest backend
+│   ├── configs/             # db.js, nodeMailer.js
+│   ├── controllers/         # admin, booking, show, stripeWebhooks, user
+│   ├── inngest/             # Clerk sync, 10-min seat release, reminders, notifications
+│   ├── middleware/          # protectAdmin Clerk role check
+│   ├── models/              # User, Movie, Show, Booking
+│   ├── routes/              # adminRoutes, bookingRoutes, showRoutes, userRoutes
+│   ├── .env.example
+│   └── server.js
+└── package.json
 ```
 
 ---
 
 ## 🚀 Getting Started
 
-### 1. Clone the Repository
+### 1. Frontend Setup
 
 ```bash
-git clone https://github.com/Prathampimpalikar/ONIX-Movie-Ticket-Booking.git
-```
-
-### 2. Go to the Client Folder
-
-```bash
-cd ONIX-Movie-Ticket-Booking/client
-```
-
-### 3. Install Dependencies
-
-```bash
+cd client
 npm install
-```
-
-### 4. Configure Environment Variables
-
-Create a `.env.local` file inside the `client` folder:
-
-```env
-VITE_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
-```
-
-Replace `your_clerk_publishable_key` with your actual Clerk publishable key.
-
-### 5. Start the Development Server
-
-```bash
 npm run dev
 ```
 
-Open the local URL shown in your terminal.
+Optional environment variables in `client/.env.local`:
+```env
+VITE_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
+VITE_BASE_URL=http://localhost:3000
+```
 
----
+### 2. Backend Setup (Optional for Full-Stack Mode)
 
-## 🎯 Project Goal
-
-The goal of **ONIX** is to provide a simple and modern movie-booking experience where users can:
-
-**Discover → Explore → Select Seats → Book → Manage Tickets**
-
----
-
-## 👨‍💻 Developed With
-
-<div align="center">
-
-### ONIX Movie Ticket Booking
-
-**Built with React, Vite & Tailwind CSS**
-
-⭐ If you like this project, consider giving the repository a star!
-
-</div>
+```bash
+cd server
+npm install
+cp .env.example .env
+# Fill in MONGODB_URI, CLERK keys, STRIPE keys, TMDB_API_KEY, INNGEST & SMTP keys
+npm run server
+```

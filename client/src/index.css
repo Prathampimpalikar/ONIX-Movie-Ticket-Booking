@@ -1,19 +1,40 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-primary: #E20137;
-  --color-primary-dull: #2e2cbeff;
+  --color-primary-dull: #b9002d;
 }
+
 * {
   font-family: "Outfit", sans-serif;
   scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+html.dark * {
   scrollbar-color: #333333 transparent;
 }
 
 body {
+  background-color: #ffffff;
+  color: #111827;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+html.dark body {
   background-color: #050505;
   color: #ffffff;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 .hero-bg {

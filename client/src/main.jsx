@@ -4,6 +4,8 @@ import App from './App.jsx'
 import { BrowserRouter } from 'react-router-dom'
 import { ClerkProvider } from '@clerk/clerk-react'
 
+import { ThemeProvider } from './context/ThemeContext'
+import { AppProvider } from './context/AppContext'
 import { FavoritesProvider } from './context/FavoritesContext'
 import { BookingsProvider } from './context/BookingsContext'
 
@@ -12,11 +14,15 @@ const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY || 'pk_test_a
 createRoot(document.getElementById('root')).render(
   <ClerkProvider publishableKey={PUBLISHABLE_KEY}>
     <BrowserRouter>
-      <FavoritesProvider>
-        <BookingsProvider>
-          <App />
-        </BookingsProvider>
-      </FavoritesProvider>
+      <ThemeProvider>
+        <AppProvider>
+          <FavoritesProvider>
+            <BookingsProvider>
+              <App />
+            </BookingsProvider>
+          </FavoritesProvider>
+        </AppProvider>
+      </ThemeProvider>
     </BrowserRouter>
   </ClerkProvider>
 )
